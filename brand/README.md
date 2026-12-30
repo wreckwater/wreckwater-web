@@ -16,4 +16,4 @@
 
 ## 03 · Supporting assets
 
-[Water wordmark](12-Wordmark-Water.png) · [Original](13-Wreckwater.png) · [Supporting kit](Wreckwater-Brand-Kit.zip) · [HD exports](Wreckwater-4096.zip)
+[Water wordmark](12-Wordmark-Water.png) · [Master](13-Wreckwater.png) · [Supporting kit](Wreckwater-Brand-Kit.zip) · [HD exports](Wreckwater-4096.zip)
