@@ -1,0 +1,72 @@
+const languages = `en|English|Home|Community|In development|Water remembers what humanity forgot.|Join the community|Watch gameplay|Follow us|Post-apocalyptic survival|Home is a boat.|The old roads lie under water. You live aboard a small boat, diving through the ruins of coastal towns for supplies. Every trip ashore starts with a question. Will you have enough fuel to get back?|Videos|Development shorts|Our vision|Read the water.|We want you to spot a storm in the way the water changes. To hear a loose line knocking against the hull and recognise your own boat in the dark.|Latest discussions|Game producer|Back to top|Preview · Only you can see your changes on this device.|News|Dev diaries|General|Suggestions|Fan art|My profile|Display name|Save|Reply|Post|Attach image|Remove|Cancel|Message|Replies|Surf|Storm|Blast|Snow|Weather|Living world|System|A drowned city. Ten minutes before the tide comes in. Where do you go first?|What would you like to try in Wreckwater?|Share your art and the story behind it.
+ru|Русский|Главная|Сообщество|В разработке|Вода помнит всё, что забыло человечество.|Вступить в сообщество|Смотреть геймплей|Мы в соцсетях|Выживание после катастрофы|Твой дом — катер.|Старые дороги ушли под воду. Ты живёшь на небольшом катере и ныряешь за припасами в руины прибрежных городов. Перед каждой вылазкой приходится прикидывать, хватит ли топлива на обратный путь.|Видео|Короткие видео|Наш замысел|Читать по воде.|Мы хотим, чтобы ты замечал приближение шторма по ряби на воде. А в темноте узнавал свой катер по тому, как незакреплённый трос стучит о борт.|Свежие обсуждения|Продюсер игры|Наверх|Демоверсия · Изменения видны только тебе на этом устройстве.|Новости|Дневники разработки|Общий чат|Предложения|Фан-арт|Мой профиль|Имя|Сохранить|Ответить|Отправить|Прикрепить фото|Удалить|Отмена|Сообщение|Ответы|Прибой|Шторм|Взрыв|Снег|Смена погоды|Живой мир|Как в системе|Затопленный город. До прилива десять минут. Куда пойдёшь в первую очередь?|Что тебе хочется попробовать в Wreckwater?|Покажи свою работу и расскажи, что тебя вдохновило.
+uk|Українська|Головна|Спільнота|У розробці|Вода пам’ятає все, що забуло людство.|Долучитися до спільноти|Дивитися геймплей|Ми в соцмережах|Виживання після катастрофи|Твій дім — катер.|Старі дороги пішли під воду. Ти живеш на невеликому катері й пірнаєш по припаси серед руїн прибережних міст. Перед кожною вилазкою зважуєш, чи вистачить пального на зворотний шлях.|Відео|Короткі відео|Наш задум|Читати по воді.|Ми хочемо, щоб ти впізнавав наближення шторму за брижами на воді. А в темряві знаходив свій катер за стукотом незакріпленого троса об борт.|Останні обговорення|Продюсер гри|Нагору|Демоверсія · Зміни бачиш тільки ти на цьому пристрої.|Новини|Щоденники розробки|Загальний чат|Пропозиції|Фанарт|Мій профіль|Ім’я|Зберегти|Відповісти|Надіслати|Додати фото|Видалити|Скасувати|Повідомлення|Відповіді|Прибій|Шторм|Вибух|Сніг|Зміна погоди|Живий світ|Мова системи|Затоплене місто. До припливу десять хвилин. Куди підеш спочатку?|Що тобі хочеться спробувати у Wreckwater?|Покажи свою роботу та розкажи, що тебе надихнуло.
+es|Español|Inicio|Comunidad|En desarrollo|El agua recuerda lo que la humanidad olvidó.|Únete a la comunidad|Ver el juego|Síguenos|Supervivencia posapocalíptica|Tu hogar es una lancha.|Las viejas carreteras están bajo el agua. Vives en una lancha y buceas entre las ruinas de ciudades costeras en busca de provisiones. Antes de cada salida calculas si tendrás combustible para volver.|Vídeos|Clips de desarrollo|Nuestra visión|Leer el agua.|Queremos que veas venir la tormenta por cómo cambia el agua. Que reconozcas tu lancha a oscuras por el golpeteo de un cabo suelto contra el casco.|Debates recientes|Productor del juego|Volver arriba|Vista previa · Solo tú ves los cambios en este dispositivo.|Noticias|Diarios de desarrollo|General|Sugerencias|Arte de fans|Mi perfil|Nombre|Guardar|Responder|Publicar|Adjuntar imagen|Eliminar|Cancelar|Mensaje|Respuestas|Oleaje|Tormenta|Explosión|Nieve|El tiempo|Mundo vivo|Sistema|Ciudad inundada. Diez minutos hasta la marea alta. ¿Adónde vas primero?|¿Qué te gustaría probar en Wreckwater?|Comparte tu obra y su historia.
+fr|Français|Accueil|Communauté|En développement|L’eau se souvient de ce que l’humanité a oublié.|Rejoindre la communauté|Voir le jeu|Suivez-nous|Survie post-apocalyptique|Chez vous, à bord.|Les routes sont sous l’eau. Vous vivez sur un petit bateau et plongez dans les villes côtières englouties pour trouver des vivres. Avant chaque sortie, une question revient. Aurez-vous assez de carburant pour rentrer ?|Vidéos|Clips de développement|Notre vision|Lire l’eau.|Nous voulons que vous deviniez la tempête au frémissement de l’eau. Que vous reconnaissiez votre bateau dans le noir au bruit d’un cordage qui frappe la coque.|Discussions récentes|Producteur du jeu|Retour en haut|Aperçu · Vos modifications ne sont visibles que sur cet appareil.|Actualités|Carnets de développement|Général|Suggestions|Fan art|Mon profil|Nom|Enregistrer|Répondre|Publier|Joindre une image|Supprimer|Annuler|Message|Réponses|Ressac|Tempête|Explosion|Neige|Météo|Monde vivant|Système|Une ville engloutie. Dix minutes avant la marée. Où allez-vous en premier ?|Que voulez-vous essayer dans Wreckwater ?|Partagez votre création et son histoire.
+de|Deutsch|Start|Community|In Entwicklung|Das Wasser erinnert sich an das, was die Menschheit vergaß.|Zur Community|Gameplay ansehen|Folge uns|Postapokalyptisches Überleben|Dein Boot ist dein Zuhause.|Die alten Straßen liegen unter Wasser. Du lebst auf einem kleinen Boot und tauchst in versunkenen Küstenstädten nach Vorräten. Vor jedem Landgang fragst du dich, ob der Treibstoff für die Rückfahrt reicht.|Videos|Entwicklerclips|Unsere Vision|Das Wasser lesen.|Wir möchten, dass du am Wellengang den Sturm erkennst. Dass du dein Boot im Dunkeln daran erkennst, wie ein loses Tau gegen den Rumpf schlägt.|Aktuelle Diskussionen|Spieleproduzent|Nach oben|Vorschau · Nur du siehst deine Änderungen auf diesem Gerät.|Neuigkeiten|Entwicklertagebuch|Allgemein|Vorschläge|Fanart|Mein Profil|Anzeigename|Speichern|Antworten|Senden|Bild anhängen|Entfernen|Abbrechen|Nachricht|Antworten|Brandung|Sturm|Explosion|Schnee|Wetter|Lebendige Welt|System|Eine versunkene Stadt. Zehn Minuten bis zur Flut. Wohin gehst du zuerst?|Was möchtest du in Wreckwater ausprobieren?|Zeig uns dein Werk und erzähl uns davon.
+pt|Português|Início|Comunidade|Em desenvolvimento|A água lembra o que a humanidade esqueceu.|Entre na comunidade|Ver gameplay|Siga-nos|Sobrevivência pós-apocalíptica|Seu lar é um barco.|As estradas estão submersas. Você vive num barco e mergulha nas ruínas de cidades costeiras em busca de suprimentos. Antes de sair, calcula se haverá combustível para voltar.|Vídeos|Clipes de desenvolvimento|Nossa visão|Ler a água.|Queremos que você reconheça a tempestade nas ondas e encontre seu barco no escuro pelo som da corda batendo no casco.|Debates recentes|Produtor do jogo|Voltar ao topo|Prévia · Só você vê as alterações neste dispositivo.|Notícias|Diários|Geral|Sugestões|Arte dos fãs|Meu perfil|Nome|Salvar|Responder|Enviar|Anexar imagem|Remover|Cancelar|Mensagem|Respostas|Ondas|Tempestade|Explosão|Neve|Clima|Mundo vivo|Sistema|Uma cidade submersa. Dez minutos até a maré subir. Aonde você vai primeiro?|O que gostaria de testar em Wreckwater?|Compartilhe sua arte e sua história.
+it|Italiano|Home|Community|In sviluppo|L’acqua ricorda ciò che l’umanità ha dimenticato.|Unisciti alla community|Guarda il gioco|Seguici|Sopravvivenza post-apocalittica|La tua casa è una barca.|Le strade sono sommerse. Vivi su una barca e cerchi provviste tra le rovine delle città costiere. Prima di partire ti chiedi se avrai abbastanza carburante per tornare.|Video|Clip di sviluppo|La nostra visione|Leggere l’acqua.|Vogliamo che tu senta la tempesta nelle onde e riconosca la tua barca al buio dal rumore di una cima che batte sullo scafo.|Discussioni recenti|Produttore del gioco|Torna su|Anteprima · Le modifiche sono visibili solo a te su questo dispositivo.|Notizie|Diari|Generale|Proposte|Fan art|Profilo|Nome|Salva|Rispondi|Invia|Allega immagine|Elimina|Annulla|Messaggio|Risposte|Onde|Tempesta|Esplosione|Neve|Meteo|Mondo vivo|Sistema|Una città sommersa. Dieci minuti prima dell’alta marea. Dove vai per prima cosa?|Cosa vorresti provare in Wreckwater?|Condividi la tua arte e la sua storia.
+pl|Polski|Start|Społeczność|W produkcji|Woda pamięta to, o czym zapomniała ludzkość.|Dołącz do społeczności|Zobacz rozgrywkę|Obserwuj nas|Survival po apokalipsie|Łódź to twój dom.|Drogi zniknęły pod wodą. Mieszkasz na łodzi i nurkujesz po zapasy w ruinach nadmorskich miast. Przed wyprawą liczysz, czy starczy paliwa na powrót.|Filmy|Krótkie nagrania|Nasza wizja|Czytać wodę.|Chcemy, by po falach dało się poznać nadchodzący sztorm, a po stukocie liny o kadłub odnaleźć własną łódź w ciemności.|Ostatnie dyskusje|Producent gry|Na górę|Podgląd · Zmiany są widoczne tylko dla ciebie na tym urządzeniu.|Aktualności|Dzienniki|Ogólny|Sugestie|Fan art|Mój profil|Nazwa|Zapisz|Odpowiedz|Wyślij|Dodaj obraz|Usuń|Anuluj|Wiadomość|Odpowiedzi|Fale|Sztorm|Wybuch|Śnieg|Pogoda|Żywy świat|System|Zatopione miasto. Dziesięć minut do przypływu. Dokąd idziesz najpierw?|Co chcesz wypróbować w Wreckwater?|Pokaż swoją pracę i opowiedz jej historię.
+tr|Türkçe|Ana sayfa|Topluluk|Geliştiriliyor|Su, insanlığın unuttuğunu hatırlar.|Topluluğa katıl|Oynanışı izle|Bizi takip et|Kıyamet sonrası hayatta kalma|Evin bir tekne.|Yollar su altında. Küçük bir teknede yaşıyor, erzak için kıyı kentlerinin kalıntılarına dalıyorsun. Her seferinde dönüşe yakıtın yetip yetmeyeceğini hesaplıyorsun.|Videolar|Kısa videolar|Vizyonumuz|Suyu okumak.|Dalgaların hareketinden fırtınayı sezmeni, karanlıkta gövdeye vuran halatın sesinden tekneni tanımanı istiyoruz.|Son tartışmalar|Oyun yapımcısı|Başa dön|Önizleme · Değişiklikleri yalnızca bu cihazda sen görebilirsin.|Haberler|Günlükler|Genel|Öneriler|Hayran sanatı|Profilim|Ad|Kaydet|Yanıtla|Gönder|Resim ekle|Sil|İptal|Mesaj|Yanıtlar|Dalgalar|Fırtına|Patlama|Kar|Hava|Yaşayan dünya|Sistem|Batık bir şehir. Sular yükselmeden önce on dakikan var. İlk nereye gidersin?|Wreckwater’da ne denemek istersin?|Eserini ve hikâyesini paylaş.
+zh|简体中文|首页|社区|开发中|水记得人类遗忘的一切。|加入社区|观看实机演示|关注我们|末日生存|船就是你的家。|昔日的公路已沉入水底。你住在小船上，潜入沿海城市的废墟搜寻物资。每次出发前都要算一算，剩下的燃料够不够返航？|视频|开发短片|我们的愿景|读懂水面。|我们希望你能从水面的波纹预感风暴，在黑暗中凭绳索敲打船身的声音认出自己的船。|最新讨论|游戏制作人|返回顶部|预览版 · 更改仅在此设备上对你可见。|新闻|开发日志|综合讨论|建议|同人创作|我的资料|昵称|保存|回复|发布|添加图片|删除|取消|消息|回复|海浪|风暴|爆炸|雪|天气|鲜活世界|跟随系统|一座水下城市，离涨潮还有十分钟。你先去哪儿？|你想在 Wreckwater 中尝试什么？|分享你的作品和背后的故事。
+ja|日本語|ホーム|コミュニティ|開発中|人類が忘れたことを、水は覚えている。|コミュニティに参加|プレイ映像|フォロー|終末世界のサバイバル|船が我が家だ。|かつての道は水の底。小さな船で暮らし、物資を求めて沿岸都市の廃墟に潜る。出かける前にいつも考える。帰りの燃料は足りるだろうか。|動画|開発ショート|私たちのビジョン|水を読む。|水面の変化で嵐を察し、暗闇でもロープが船体を打つ音で自分の船が分かる。そんな体験を目指しています。|最近の話題|ゲームプロデューサー|上へ|プレビュー · 変更はこの端末でのみ確認できます。|ニュース|開発日誌|雑談|提案|ファンアート|プロフィール|表示名|保存|返信|投稿|画像を添付|削除|キャンセル|メッセージ|返信|波|嵐|爆発|雪|天候|生きた世界|システム|水没した街。潮が満ちるまであと10分。まずどこへ行く？|Wreckwater で試したいことは？|作品とその物語を共有しよう。
+ko|한국어|홈|커뮤니티|개발 중|물은 인류가 잊은 것을 기억한다.|커뮤니티 참여|게임 플레이 보기|팔로우|종말 이후의 생존|배가 곧 집이다.|도로는 물에 잠겼다. 작은 배에서 살며 해안 도시의 폐허로 잠수해 물자를 찾는다. 매번 떠나기 전에 돌아올 연료가 충분한지 계산해야 한다.|영상|개발 숏츠|우리의 비전|물을 읽다.|물결의 변화로 폭풍을 예감하고 어둠 속에서도 밧줄이 선체를 두드리는 소리로 내 배를 알아보는 경험을 만들고 싶습니다.|최근 토론|게임 프로듀서|맨 위로|미리보기 · 변경 사항은 이 기기에서만 볼 수 있습니다.|소식|개발 일지|자유 게시판|제안|팬아트|내 프로필|이름|저장|답글|게시|이미지 첨부|삭제|취소|메시지|답글|파도|폭풍|폭발|눈|날씨|살아 있는 세계|시스템|물에 잠긴 도시. 밀물까지 10분. 어디로 먼저 갈까요?|Wreckwater에서 무엇을 해 보고 싶나요?|작품과 그 이야기를 공유해 주세요.`.split('\n').map(line=>line.split('|'))
+const locales=Object.fromEntries(languages.map(r=>[r[0],r]))
+const auto=(navigator.languages||[navigator.language]).map(s=>s.toLowerCase().split('-')[0]).find(s=>locales[s])||'en'
+const chosen=localStorage.getItem('ww.lang')
+const lang=locales[chosen]?chosen:auto
+const T=locales[lang]
+const roomName=r=>T[locales.en.indexOf(r)]||({'Dev Diaries':T[22],'Fan Art':T[25]})[r]||r
+const story=p=>p.author===0&&p.id>=3&&p.id<=5?T[40+p.id]:p.body
+document.documentElement.lang=lang
+const picker=document.querySelector('#language')
+picker.add(new Option(T[42]+' · '+auto.toUpperCase(),'auto'))
+for(const [code,name] of languages)picker.add(new Option(name,code))
+picker.value=locales[chosen]?chosen:'auto'
+document.querySelector('.language span').textContent=lang.toUpperCase()+' ⌄'
+picker.onchange=()=>{localStorage.setItem('ww.lang',picker.value);location.reload()}
+for(const e of document.querySelectorAll('[data-i]'))e.textContent=T[e.dataset.i]
+for(const [i,e] of document.querySelectorAll('.film').entries()){
+ const text=T[[41,40,36,37,38,39][i]]+(i===0?' 05':'')
+ e.querySelector('strong').textContent=text
+ e.setAttribute('aria-label',text)
+}
+for(const arrow of document.querySelectorAll('[data-rail]')){
+ const vertical=arrow.dataset.rail==='films',step=+arrow.dataset.step
+ arrow.innerHTML='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path transform="rotate('+((vertical?90:0)+(step<0?180:0))+' 16 16)" d="M3 16H28M18 6l10 10-10 10"/></svg>'
+ arrow.setAttribute('aria-label',(vertical?T[12]:T[13])+' '+(step<0?'−':'+'))
+}
+for(const rail of document.querySelectorAll('#films,#shorts')){
+ const vert=rail.id==='films'
+ let drag=null,blocked=false
+ const axis=e=>vert?e.clientY:e.clientX
+ rail.onpointerdown=e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return
+  blocked=false
+  drag={pos:axis(e),offset:vert?rail.scrollTop:rail.scrollLeft}
+ }
+ rail.onpointermove=e=>{
+  if(!drag)return
+  const d=drag.pos-axis(e)
+  if(!blocked&&Math.abs(d)<5)return
+  if(!blocked){rail.setPointerCapture(e.pointerId);rail.classList.add('dragging');blocked=true}
+  if(vert)rail.scrollTop=drag.offset+d
+  else rail.scrollLeft=drag.offset+d
+ }
+ const finish=e=>{
+  if(!drag)return
+  const d=drag.pos-axis(e),base=drag.offset
+  drag=null
+  rail.classList.remove('dragging')
+  if(blocked){
+   const first=rail.firstElementChild,step=(vert?first.offsetHeight:first.offsetWidth)+16
+   const target=base+Math.sign(d)*Math.max(1,Math.round(Math.abs(d)/step))*step
+   rail.scrollTo({[vert?'top':'left']:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+ }
+ rail.onpointercancel=rail.onpointerup=rail.onlostpointercapture=finish
+ rail.onpointerleave=()=>{if(!blocked)drag=null}
+ rail.ondragstart=()=>false
+ rail.addEventListener('click',e=>{if(blocked&&e.detail){e.stopImmediatePropagation();e.preventDefault()}blocked=false},true)
+ rail.addEventListener('pointerdown',()=>blocked=false,true)
+}

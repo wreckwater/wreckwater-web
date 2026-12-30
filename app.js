@@ -31,23 +31,23 @@ const sync=function preview(a={},force=false){
 }
 function form(id=0){
  const blog=data.rooms.indexOf(room)<2&&!id
- if(blog&&!data.admin)return '<p class="muted">Open a story or reply below.</p>'
- return `<form data-form="post" data-parent="${id}">${blog?'<input required maxlength="85" name="title" placeholder="Headline">':''}<textarea required maxlength="4000" name="body" aria-label="Message" placeholder="${id?'Write a reply…':blog?'Write an update…':room==='Suggestions'?'What would you change?':'Share something with the crew…'}"></textarea><div class="actions"><label class="attach"><input aria-label="Attach image" type="file" name="image" accept="image/png,image/jpeg,image/webp"><span>＋ Attach image</span></label><button class="send">${id?'Reply':blog?'Publish':'Post'} →</button></div></form>`
+ if(blog&&!data.admin)return ''
+ return `<form data-form="post" data-parent="${id}">${blog?'<input required maxlength="85" name="title" placeholder="Headline">':''}<textarea required maxlength="4000" name="body" aria-label="Message" placeholder="${id?T[29]+'…':T[34]+'…'}"></textarea><div class="actions"><label class="attach"><input aria-label="Attach image" type="file" name="image" accept="image/png,image/jpeg,image/webp"><span>＋ ${T[31]}</span></label><button class="send">${id?T[29]:blog?'Publish':T[30]} →</button></div></form>`
 }
 function item(p){
  const replies=p.parent?[]:data.posts.filter(x=>x.parent===p.id).reverse()
- return `<article id="p${p.id}"><span class="author">${esc(p.name)}</span><time>${new Date(p.stamp).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</time>${p.title?'<h3>'+esc(p.title)+'</h3>':''}${picture(p)}<p>${esc(p.body)}</p><div class="actions">${btn('heart',(p.liked?'♥':'♡')+' '+p.likes,p.id,p.liked?'active':'')}${!p.parent?btn('reply',reply===p.id?'Cancel reply':'Reply · '+replies.length,p.id):''}${data.admin||p.author===data.id?btn('remove','Remove',p.id):''}</div>${reply===p.id?form(p.id):''}${replies.map(item).join('')}</article>`
+ return `<article id="p${p.id}"><span class="author">${esc(p.name)}</span><time>${new Date(p.stamp).toLocaleString(lang,{dateStyle:'medium',timeStyle:'short'})}</time>${p.title?'<h3>'+esc(p.title)+'</h3>':''}${picture(p)}<p>${esc(story(p))}</p><div class="actions">${btn('heart',(p.liked?'♥':'♡')+' '+p.likes,p.id,p.liked?'active':'')}${!p.parent?btn('reply',reply===p.id?T[33]:T[29]+' · '+replies.length,p.id):''}${data.admin||p.author===data.id?btn('remove',T[32],p.id):''}</div>${reply===p.id?form(p.id):''}${replies.map(item).join('')}</article>`
 }
 function render(force){
  if(!data.rooms.includes(room)){room='General';force=true}
- $('#rooms').innerHTML=data.rooms.map((r,i)=>btn('room',(i<2?'▤ ':r==='Inner Circle'?'◇ ':'# ')+r,i,r===room?'active':'')).join('')+'<hr>'+btn('profile',data.preview?'Exit player view':data.admin?'Manage Hub':'My profile')
- $('#channel').innerHTML='<h3>'+room+'</h3>'+btn('profile',esc(data.name.slice(0,18)),'','muted')
+ $('#rooms').innerHTML=data.rooms.map((r,i)=>btn('room',(i<2?'▤ ':r==='Inner Circle'?'◇ ':'# ')+roomName(r),i,r===room?'active':'')).join('')+'<hr>'+btn('profile',data.preview?'Exit player view':data.admin?'Manage Hub':T[26])
+ $('#channel').innerHTML='<h3>'+roomName(room)+'</h3>'+btn('profile',esc(data.name.slice(0,18)),'','muted')
  if(force)$('#composer').innerHTML=form()
  if(!reply||force)$('#thread').innerHTML=data.posts.filter(p=>p.room===room&&!p.parent).map(item).join('')||'<p>No messages yet.</p>'
 }
 function openModal(html){$('#modal').innerHTML=html+'<p id="error" role="alert"></p>';dialog.showModal()}
 function profile(){
- openModal(`<small>Local test profile</small><h3>${data.preview?'Player view':data.admin?'Manage Hub':'Your profile'}</h3><form data-form="profile"><label>Display name<input name="name" maxlength="28" required value="${esc(data.name)}"></label><button class="send">Save name</button></form><p class="muted">This browser holds your local session. Clearing site data starts a new profile.</p>`)
+ openModal(`<small>Wreckwater</small><h3>${data.preview?'Player view':data.admin?'Manage Hub':T[26]}</h3><form data-form="profile"><label>${T[27]}<input name="name" maxlength="28" required value="${esc(data.name)}"></label><button class="send">${T[28]}</button></form><p class="muted">${T[20]}</p>`)
 }
 function change(r,id){room=r;reply=0;render(true);(id?$('#p'+id):$('#hub'))?.scrollIntoView()}
 const ocean=$('#ocean'), motion=$('#motion')
@@ -75,7 +75,7 @@ function route(){
  const topic=Number(location.hash.match(/^#thread-(\d+)$/)?.[1]);const hub=!!topic||['#hub','#community','#diaries','#news'].includes(location.hash)
  $('#home').hidden=hub;$('#hub').hidden=!hub
  document.body.classList.toggle('inside',hub)
- document.title='Wreckwater — '+(hub?'Community':'Official site')
+ document.title='Wreckwater — '+(hub?T[3]:T[2])
  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash===(hub?'#community':'#home')?'page':'false'))
  if(topic&&data){
   const p=data.posts.find(p=>p.id===topic&&p.room!=='Inner Circle')
@@ -98,7 +98,7 @@ document.addEventListener('click',async e=>{
  if(op==='preview'||op==='member'){if(await sync({op,id:k},true)){dialog.close();if(op==='member')profile()}}
  if(op==='room')change(data.rooms[k])
  if(op==='reply'){reply=reply===k?0:k;$('#thread').innerHTML=data.posts.filter(p=>p.room===room&&!p.parent).map(item).join('');$('#thread textarea')?.focus()}
- if(op==='remove'&&confirm('Remove this post and its replies?')){reply=0;await sync({op,id:k})}
+ if(op==='remove'&&confirm(T[32]+'?')){reply=0;await sync({op,id:k})}
  if(op==='heart'){await sync({op,id:k});if(reply){let p=data.posts.find(x=>x.id===k);target.textContent=(p.liked?'♥':'♡')+' '+p.likes}}
 })
 document.addEventListener('submit',async e=>{
@@ -110,7 +110,7 @@ document.addEventListener('submit',async e=>{
  if(file.size>2097152)return notify('Choose an image under 2 MB.')
  const img=file.size?await new Promise(resolve=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(file)}):''
  f.querySelector('button').disabled=true
- if(await sync({op,room,parent:Number(f.dataset.parent),title:fields.get('title'),body:fields.get('body'),img})){reply=0;f.reset();f.querySelector('.attach span').textContent='＋ Attach image';render(false);notify('Saved on this device · '+room)}
+ if(await sync({op,room,parent:Number(f.dataset.parent),title:fields.get('title'),body:fields.get('body'),img})){reply=0;f.reset();f.querySelector('.attach span').textContent='＋ '+T[31];render(false);notify('✓ '+roomName(room))}
  f.querySelector('button').disabled=false
 })
 route();sync({},true);route()
@@ -126,7 +126,7 @@ function showDiscussions(){
  const replies=posts.filter(q=>q.parent===p.id)
  return {p,stamp:replies[0]?.stamp||p.stamp,count:replies.length}
  }).sort((a,b)=>b.stamp-a.stamp).slice(0,3)
- $('#latest').innerHTML=roots.map(({p,count})=>'<a href="#thread-'+p.id+'"><span>'+p.room+' &nbsp; / &nbsp; '+count+(count===1?' reply':' replies')+'</span><div>'+esc(p.body.slice(0,104))+(p.body.length>104?'…':'')+'</div></a>').join('')||'<a href="#community">Start the first discussion →</a>'
+ $('#latest').innerHTML=roots.map(({p,count})=>'<a href="#thread-'+p.id+'"><span>'+roomName(p.room)+' &nbsp; / &nbsp; '+T[35]+' '+count+'</span><div>'+esc(story(p).slice(0,104))+(story(p).length>104?'…':'')+'</div></a>').join('')||'<a href="#community">Start the first discussion →</a>'
 }
 for(const id of ['films','shorts']){
  const rail=$('#'+id),vertical=id==='films',controls=document.querySelectorAll('[data-rail="'+id+'"]')
@@ -145,3 +145,4 @@ for(const id of ['films','shorts']){
  new ResizeObserver(update).observe(rail)
  update()
 }
+
