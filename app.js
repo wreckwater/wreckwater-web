@@ -3,63 +3,40 @@ let data,room='General',reply=0,version=0
 const esc=escapeText,btn=(op,label,id='',cls='')=>'<button type="button" data-do="'+op+'" data-id="'+id+'" class="'+cls+'">'+label+'</button>'
 const picture=p=>p.img?'<img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.title||'Shared artwork')+'">':''
 const notify=t=>{const el=dialog.open?$('#error'):$('#toast');if(el)el.textContent=t;setTimeout(()=>{if(el)el.textContent=''},4000)}
-const starter=[
-['News','The first signal','The radio still works. Welcome to Wreckwater, a survival game set in a world reclaimed by water. This is where we’ll share the game as it takes shape.\n\nBring your questions to General. If you could recover one thing from your old home, what would you dive for?','feature.jpg'],
-['Dev Diaries','Where a step becomes a stroke','A wave reaches your knees. For half a second you’re still walking, but your weight has already shifted. That half second is what we’re chasing.\n\nWe’re testing the transition on a sloping beach. Watch the planted foot, the drag on the trailing leg and the moment a hand reaches out for balance. Before the swimmer floats, the last step should leave a wake.','tide.jpg'],
-['General','','If the tide gave you ten minutes inside a drowned city, where would you look first?',''],
-['Suggestions','','Tell us what you want to try in Wreckwater. One idea per thread makes it easier to follow the replies.',''],
-['Fan Art','','Share an original sketch, painting or design. Tell us what inspired it.','']]
-const sync=function preview(a={},force=false){
- try{
- let next=JSON.parse(localStorage.getItem('ww.preview.v1')||'null')||{name:'Sailor',id:1,rooms:starter.map(p=>p[0]),posts:starter.map(([room,title,body,img],i)=>({id:i+1,author:0,name:'Wreckwater Team',room,title,body,img,stamp:Date.UTC(2026,11,29,12,i),likes:0})).reverse()}
- const p=next.posts.find(v=>v.id===a.id)
- if(a.op==='profile'){
- if(!a.name.trim())throw Error('Enter a display name.')
- next.name=a.name.trim()
- for(const post of next.posts)if(post.author===1)post.name=next.name
- }
- if(a.op==='post'){
- if(!a.body.trim()&&!a.img)throw Error('Write a message or attach a picture.')
- if(a.img&&!/^data:image\/(jpeg|webp|png);base64,/.test(a.img))throw Error('Choose a PNG, JPEG or WebP.')
- next.posts.unshift({...a,id:Date.now(),stamp:Date.now(),likes:0,author:1,name:next.name})
- }
- if(a.op==='heart'&&p){p.liked=!p.liked;p.likes=Number(p.liked)}
- if(a.op==='remove'&&p?.author===1)next.posts=next.posts.filter(v=>v.id!==p.id&&v.parent!==p.id)
- if(a.op)localStorage.setItem('ww.preview.v1',JSON.stringify(next))
- data=next;render(force);showDiscussions();return true
- }catch(e){notify(e.name==='QuotaExceededError'?'Device storage full. Try a smaller image.':e.message);return false}
+const channels=['News','Dev Diaries','General','Suggestions','Fan Art']
+const icons=['M3 4h18v16H3zM6 8h12M6 12h5M6 16h8','M4 5h16v14H4zM10 9l5 3-5 3z','M3 4h18v13H9l-5 4 1-4H3z','M9 17c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM9 21h6','M3 3h18v18H3zM3 17l6-6 5 5 3-3 4 4M15 8h2']
+const symbol=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+let query='',active=-1
+data={rooms:channels,media:{},posts:[1,2,3,4,5].map((id,i)=>({id,author:0,name:'Wreckwater',room:channels[i],title:[T[41]+' 05',T[40],'','',''][i],body:[T[11],T[16],T[43],T[44],T[45]][i],clip:['feature','weather'][i],stamp:0}))}
+function card(p){
+ const media=p.clip?'<button class="storyvideo" data-clip="'+p.clip+'" aria-label="'+esc(p.title)+'"><img src="'+p.clip+'.jpg" alt=""><span>▶</span></button>':''
+ return '<article id="p'+p.id+'"><div class="by"><img src="sail.svg" width="32" alt=""><strong>Wreckwater</strong><span>'+roomName(p.room)+'</span></div>'+(p.title?'<h3>'+esc(p.title)+'</h3>':'')+'<p>'+esc(p.body)+'</p>'+media+'<div class="postlinks"><a target="_blank" rel="noopener" href="https://t.me/wreckwater">'+symbol(icons[2])+L[7]+'</a>'+btn('share',symbol('M5 12v8h14v-8M12 15V3M7 8l5-5 5 5')+L[8],p.id)+'</div><div class="comments" id="comments'+p.id+'"></div></article>'
 }
-function form(id=0){
- const blog=data.rooms.indexOf(room)<2&&!id
- if(blog&&!data.admin)return ''
- return `<form data-form="post" data-parent="${id}">${blog?'<input required maxlength="85" name="title" placeholder="Headline">':''}<textarea required maxlength="4000" name="body" aria-label="Message" placeholder="${id?T[29]+'…':T[34]+'…'}"></textarea><div class="actions"><label class="attach"><input aria-label="Attach image" type="file" name="image" accept="image/png,image/jpeg,image/webp"><span>＋ ${T[31]}</span></label><button class="send">${id?T[29]:blog?'Publish':T[30]} →</button></div></form>`
+function drawFeed(){
+ const posts=data.posts.filter(p=>(active===-1||p.room===channels[active])&&[p.title,p.body,roomName(p.room)].join(' ').toLocaleLowerCase(lang).includes(query))
+ $('#thread').innerHTML=posts.map(card).join('')||'<p class="muted">'+L[12]+'</p>'
+ document.querySelectorAll('[data-clip]').forEach(b=>b.onclick=()=>document.querySelector('[data-film="'+b.dataset.clip+'"]').click())
+ document.dispatchEvent(new Event('feedready'))
 }
-function item(p){
- const replies=p.parent?[]:data.posts.filter(x=>x.parent===p.id).reverse()
- return `<article id="p${p.id}"><span class="author">${esc(p.name)}</span><time>${new Date(p.stamp).toLocaleString(lang,{dateStyle:'medium',timeStyle:'short'})}</time>${p.title?'<h3>'+esc(p.title)+'</h3>':''}${picture(p)}<p>${esc(story(p))}</p><div class="actions">${btn('heart',(p.liked?'♥':'♡')+' '+p.likes,p.id,p.liked?'active':'')}${!p.parent?btn('reply',reply===p.id?T[33]:T[29]+' · '+replies.length,p.id):''}${data.admin||p.author===data.id?btn('remove',T[32],p.id):''}</div>${reply===p.id?form(p.id):''}${replies.map(item).join('')}</article>`
+function chooseFeed(i){
+ active=i;query=''
+ $('#rooms').innerHTML=btn('room',symbol('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')+L[6],-1,i===-1?'active':'')+channels.map((r,k)=>btn('room',symbol(icons[k])+roomName(r),k,i===k?'active':'')).join('')+'<p class="muted">'+L[10]+'</p>'
+ $('#channel').innerHTML='<h3>'+(i===-1?L[6]:roomName(channels[i]))+'</h3><label>'+symbol('M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')+'<input type="search" maxlength="80" aria-label="'+L[11]+'" placeholder="'+L[11]+'"></label>'
+ $('#channel input').oninput=e=>{query=e.target.value.trim().toLocaleLowerCase(lang);drawFeed()}
+ drawFeed()
 }
-function render(force){
- if(!data.rooms.includes(room)){room='General';force=true}
- $('#rooms').innerHTML=data.rooms.map((r,i)=>btn('room',(i<2?'▤ ':r==='Inner Circle'?'◇ ':'# ')+roomName(r),i,r===room?'active':'')).join('')+'<hr>'+btn('profile',data.preview?'Exit player view':data.admin?'Manage Hub':T[26])
- $('#channel').innerHTML='<h3>'+roomName(room)+'</h3>'+btn('profile',esc(data.name.slice(0,18)),'','muted')
- if(force)$('#composer').innerHTML=form()
- if(!reply||force)$('#thread').innerHTML=data.posts.filter(p=>p.room===room&&!p.parent).map(item).join('')||'<p>No messages yet.</p>'
-}
-function openModal(html){$('#modal').innerHTML=html+'<p id="error" role="alert"></p>';dialog.showModal()}
-function profile(){
- openModal(`<small>Wreckwater</small><h3>${data.preview?'Player view':data.admin?'Manage Hub':T[26]}</h3><form data-form="profile"><label>${T[27]}<input name="name" maxlength="28" required value="${esc(data.name)}"></label><button class="send">${T[28]}</button></form><p class="muted">${T[20]}</p>`)
-}
-function change(r,id){room=r;reply=0;render(true);(id?$('#p'+id):$('#hub'))?.scrollIntoView()}
-const ocean=$('#ocean'), motion=$('#motion')
+function change(r,id){chooseFeed(channels.indexOf(r));$('#p'+id)?.scrollIntoView({block:'start'})}
+function openModal(html){$('#modal').innerHTML=html;dialog.showModal()}
+const ocean=$('#ocean')
 ocean.muted=true
 let still=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true
 function playback(){
  if(!still&&visible&&!document.hidden&&!dialog.open&&!$('#home').hidden)ocean.play().catch(e=>{if(e.name!=='AbortError'){still=true;playback()}})
  else ocean.pause()
- motion.textContent=still?'▶':'Ⅱ'
- motion.setAttribute('aria-label',(still?'Play':'Pause')+' background video')
+
+
 }
-motion.onclick=()=>{still=!still;playback()}
+
 document.addEventListener('visibilitychange',playback)
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;playback()}).observe(ocean)
 const embeds={feature:'',weather:'',surf:'',storm:'',blast:'',snow:''}
@@ -88,45 +65,26 @@ function route(){
 }
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>45),{passive:true})
 document.addEventListener('click',async e=>{
- const target=e.target.closest('[data-do],a')
- if(!target)return
- if(target.tagName==='A'){$('nav').classList.remove('open');if(target.hash===location.hash&&target.hash)route();return}
- const {do:op,id}=target.dataset,k=Number(id)
- if(op==='close')return dialog.close()
- if(!data)return
- if(op==='profile')profile()
- if(op==='preview'||op==='member'){if(await sync({op,id:k},true)){dialog.close();if(op==='member')profile()}}
- if(op==='room')change(data.rooms[k])
- if(op==='reply'){reply=reply===k?0:k;$('#thread').innerHTML=data.posts.filter(p=>p.room===room&&!p.parent).map(item).join('');$('#thread textarea')?.focus()}
- if(op==='remove'&&confirm(T[32]+'?')){reply=0;await sync({op,id:k})}
- if(op==='heart'){await sync({op,id:k});if(reply){let p=data.posts.find(x=>x.id===k);target.textContent=(p.liked?'♥':'♡')+' '+p.likes}}
+ const b=e.target.closest('[data-do]')
+ if(!b)return
+ if(b.dataset.do==='close')dialog.close()
+ if(b.dataset.do==='room'){chooseFeed(+b.dataset.id);$('#channel').scrollIntoView({block:'start'})}
+ if(b.dataset.do==='share'){
+ const u=new URL(location.href);u.search='';u.hash='thread-'+b.dataset.id
+ try{await navigator.clipboard.writeText(u.href);notify(L[9])}catch{openModal('<input readonly value="'+esc(u.href)+'">')}
+ }
 })
-document.addEventListener('submit',async e=>{
- e.preventDefault()
- const f=e.target,fields=new FormData(f),op=f.dataset.form
- if(op==='media'){if(await sync({op,...Object.fromEntries(fields)})){dialog.close();notify('Videos updated')}return}
- if(op==='profile'){if(await sync({op,name:fields.get('name')}))dialog.close();return}
- const file=fields.get('image')
- if(file.size>2097152)return notify('Choose an image under 2 MB.')
- const img=file.size?await new Promise(resolve=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(file)}):''
- f.querySelector('button').disabled=true
- if(await sync({op,room,parent:Number(f.dataset.parent),title:fields.get('title'),body:fields.get('body'),img})){reply=0;f.reset();f.querySelector('.attach span').textContent='＋ '+T[31];render(false);notify('✓ '+roomName(room))}
- f.querySelector('button').disabled=false
-})
-route();sync({},true);route()
-addEventListener('hashchange',route)
-
-
-document.addEventListener('change',e=>{if(e.target.name==='image')e.target.nextElementSibling.textContent=e.target.files[0]?.name||'＋ Attach image'})
-
-
+chooseFeed(-1)
+showDiscussions()
+route()
+addEventListener('hashchange',()=>{if(location.hash==='#community')chooseFeed(-1);route()})
 function showDiscussions(){
  const posts=data.posts.filter(p=>['General','Suggestions','Fan Art'].includes(p.room))
  const roots=posts.filter(p=>!p.parent).map(p=>{
  const replies=posts.filter(q=>q.parent===p.id)
  return {p,stamp:replies[0]?.stamp||p.stamp,count:replies.length}
  }).sort((a,b)=>b.stamp-a.stamp).slice(0,3)
- $('#latest').innerHTML=roots.map(({p,count})=>'<a href="#thread-'+p.id+'"><span>'+roomName(p.room)+' &nbsp; / &nbsp; '+T[35]+' '+count+'</span><div>'+esc(story(p).slice(0,104))+(story(p).length>104?'…':'')+'</div></a>').join('')||'<a href="#community">Start the first discussion →</a>'
+ $('#latest').innerHTML=roots.map(({p,count})=>'<a href="#thread-'+p.id+'"><span>'+roomName(p.room)+'</span><div>'+esc(story(p).slice(0,104))+(story(p).length>104?'…':'')+'</div></a>').join('')||'<a href="#community">Start the first discussion →</a>'
 }
 for(const id of ['films','shorts']){
  const rail=$('#'+id),vertical=id==='films',controls=document.querySelectorAll('[data-rail="'+id+'"]')
@@ -146,3 +104,10 @@ for(const id of ['films','shorts']){
  update()
 }
 
+
+for(const src of document.querySelectorAll('#shorts .film')){
+ const b=src.cloneNode(true)
+ b.removeAttribute('data-film')
+ b.onclick=()=>src.click()
+ document.querySelector('.mini').append(b)
+}

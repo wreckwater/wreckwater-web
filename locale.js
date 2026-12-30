@@ -19,12 +19,57 @@ const T=locales[lang]
 const roomName=r=>T[locales.en.indexOf(r)]||({'Dev Diaries':T[22],'Fan Art':T[25]})[r]||r
 const story=p=>p.author===0&&p.id>=3&&p.id<=5?T[40+p.id]:p.body
 document.documentElement.lang=lang
-const picker=document.querySelector('#language')
-picker.add(new Option(T[42]+' · '+auto.toUpperCase(),'auto'))
-for(const [code,name] of languages)picker.add(new Option(name,code))
-picker.value=locales[chosen]?chosen:'auto'
-document.querySelector('.language span').textContent=lang.toUpperCase()+' ⌄'
-picker.onchange=()=>{localStorage.setItem('ww.lang',picker.value);location.reload()}
+const L=`en|The lights come on after dark.|You spend your days picking through the upper floors of drowned cities. By dusk you know the sound of every loose fitting on your boat. Tonight, across the water, a window lights up in a building you searched this morning.|Somebody is still out there.|Your boat holds everything you have. Take it closer or kill the engine and listen. Sound carries a long way over open water.|I’m Tim, the producer behind Wreckwater. I keep coming back to one question. What would you risk a dive for?|All posts|Discuss on Telegram|Share|Link copied|New here? Read freely. Join the conversation on Telegram.|Search posts|No matching posts
+ru|После заката зажигается свет.|Днём ты обыскиваешь верхние этажи затопленных городов. К вечеру возвращаешься на катер, где каждый скрип тебе знаком. Сегодня на другом берегу загорелось окно. Утром ты был в этой комнате.|Там ещё кто-то есть.|На борту всё, что у тебя осталось. Подойти поближе или заглушить мотор и послушать? Над водой звук разносится далеко.|Я Тим, продюсер Wreckwater. Пока мы делаем игру, я всё время возвращаюсь к одному вопросу. Ради чего ты рискнул бы нырнуть?|Все публикации|Обсудить в Telegram|Поделиться|Ссылка скопирована|Читать можно без регистрации. Обсуждение открыто в Telegram.|Поиск по публикациям|Ничего не найдено
+uk|Після заходу сонця спалахує світло.|Удень ти обшукуєш верхні поверхи затоплених міст. Надвечір повертаєшся на катер, де кожен скрип знайомий. Сьогодні на іншому березі засвітилося вікно. Вранці ти був у цій кімнаті.|Там іще хтось є.|На борту все, що в тебе лишилося. Підійти ближче чи заглушити двигун і послухати? Над водою звук лине далеко.|Я Тім, продюсер Wreckwater. Поки ми працюємо над грою, я постійно повертаюся до одного запитання. Заради чого ти ризикнув би пірнути?|Усі дописи|Обговорити в Telegram|Поділитися|Посилання скопійовано|Читати можна без реєстрації. Обговорення в Telegram.|Пошук дописів|Нічого не знайдено
+de|Nachts geht das Licht an.|Tagsüber durchsuchst du die oberen Stockwerke versunkener Städte. Am Abend kehrst du auf dein vertrautes Boot zurück. Heute leuchtet am anderen Ufer ein Fenster. Heute Morgen warst du in diesem Zimmer.|Da ist noch jemand.|Alles, was du besitzt, ist an Bord. Näher ran oder Motor aus und lauschen? Auf dem Wasser trägt der Schall weit.|Ich bin Tim, Produzent von Wreckwater. Eine Frage lässt mich nicht los. Wofür würdest du einen Tauchgang riskieren?|Alle Beiträge|Auf Telegram diskutieren|Teilen|Link kopiert|Lies ohne Anmeldung mit. Diskutiere auf Telegram.|Beiträge suchen|Keine Treffer
+fr|La nuit, une fenêtre s’allume.|Le jour, vous fouillez les étages des villes englouties. Le soir, vous retrouvez les grincements familiers de votre bateau. En face, une lumière vient de s’allumer. Ce matin, vous étiez dans cette pièce.|Il reste quelqu’un.|Tout ce qui vous reste est à bord. Approcher ou couper le moteur et écouter ? Sur l’eau, le son porte loin.|Je suis Tim, producteur de Wreckwater. Une question me revient sans cesse. Pour quoi risqueriez-vous une plongée ?|Tous les posts|Discuter sur Telegram|Partager|Lien copié|Lecture libre. Rejoignez la discussion sur Telegram.|Rechercher|Aucun résultat
+es|Al caer la noche se enciende una luz.|Pasas el día registrando los pisos altos de ciudades inundadas. Vuelves a tu lancha al anochecer. En la otra orilla se ilumina una ventana. Esta mañana estuviste en esa habitación.|Queda alguien más.|Todo lo que tienes está a bordo. ¿Te acercas o apagas el motor y escuchas? Sobre el agua el sonido llega lejos.|Soy Tim, productor de Wreckwater. Siempre vuelvo a la misma pregunta. ¿Por qué te arriesgarías a bucear?|Publicaciones|Comentar en Telegram|Compartir|Enlace copiado|Lee sin registrarte. Comenta en Telegram.|Buscar publicaciones|Sin resultados
+pt|Uma luz na escuridão.|Você vasculha os andares altos das cidades inundadas. Ao anoitecer, volta para seu barco. Uma janela se ilumina na outra margem. Você esteve naquele quarto de manhã.|Ainda há alguém lá.|Tudo o que resta está a bordo. Chegar mais perto ou desligar o motor e escutar? O som vai longe sobre a água.|Sou Tim, produtor de Wreckwater. Sempre volto à mesma pergunta. Pelo que você arriscaria um mergulho?|Publicações|Comentar no Telegram|Compartilhar|Link copiado|Leia sem cadastro. Converse no Telegram.|Buscar publicações|Nenhum resultado
+it|Una luce nella notte.|Di giorno esplori i piani alti delle città sommerse. Al tramonto torni in barca. Sull’altra sponda si illumina una finestra. Stamattina eri in quella stanza.|C’è ancora qualcuno.|Tutto ciò che hai è a bordo. Ti avvicini o spegni il motore e ascolti? Sull’acqua i suoni arrivano lontano.|Sono Tim, produttore di Wreckwater. Continuo a chiedermi per cosa rischieresti un’immersione.|Tutti i post|Discuti su Telegram|Condividi|Link copiato|Leggi liberamente. Partecipa su Telegram.|Cerca post|Nessun risultato
+pl|Po zmroku zapala się światło.|Za dnia przeszukujesz piętra zatopionych miast. Wieczorem wracasz na łódź. Na drugim brzegu rozbłyska okno. Rano byłeś w tym pokoju.|Ktoś tam jeszcze jest.|Cały dobytek masz na pokładzie. Podpłyniesz bliżej czy wyłączysz silnik? Nad wodą dźwięk niesie się daleko.|Jestem Tim, producent Wreckwater. Jedno pytanie ciągle do mnie wraca. Dla czego warto ryzykować nurkowanie?|Wszystkie wpisy|Dyskusja na Telegramie|Udostępnij|Skopiowano|Czytaj bez rejestracji. Rozmawiaj na Telegramie.|Szukaj|Brak wyników
+tr|Karanlıkta bir ışık yanıyor.|Gündüzleri batık şehirlerin üst katlarını arıyorsun. Akşam tekneye dönüyorsun. Karşı kıyıda bir pencere aydınlanıyor. Bu sabah o odadaydın.|Orada hâlâ biri var.|Sahip olduğun her şey teknede. Yaklaşacak mısın yoksa motoru kapatıp dinleyecek misin? Ses suda uzağa gider.|Ben Tim, Wreckwater’ın yapımcısıyım. Aklımda hep aynı soru var. Ne için dalmayı göze alırdın?|Tüm gönderiler|Telegram’da konuş|Paylaş|Bağlantı kopyalandı|Kayıtsız oku. Telegram’da tartış.|Ara|Sonuç yok
+zh|夜幕降临，灯亮了。|白天，你在淹没的城市里搜寻物资，黄昏时回到熟悉的小船上。今晚，对岸的一扇窗户亮了。早上你还去过那个房间。|那里还有人。|你的一切都在船上。靠近看看，还是熄火听听？声音在水面上传得很远。|我是 Tim，Wreckwater 的制作人。我一直想知道，什么值得你冒险潜入水中？|全部动态|在 Telegram 讨论|分享|链接已复制|无需注册即可阅读。在 Telegram 参与讨论。|搜索动态|无结果
+ja|夜に灯る窓。|沈んだ街の上階を探り、日暮れに船へ戻る。今夜、対岸の窓に明かりが灯った。今朝、自分がいた部屋だ。|まだ誰かいる。|持ち物はすべて船にある。近づくか、エンジンを止めて耳を澄ますか。水上では音が遠くまで届く。|プロデューサーの Tim です。危険を冒してまで何のために潜るのか。Wreckwater を作りながら考え続けています。|すべての投稿|Telegram で話す|共有|コピーしました|登録不要で読めます。議論は Telegram で。|検索|結果なし
+ko|밤이 되자 불이 켜졌다.|낮에는 물에 잠긴 도시의 고층을 뒤지고 저녁에는 배로 돌아온다. 오늘 밤 건너편 창문에 불이 켜졌다. 아침에 들렀던 바로 그 방이다.|아직 누군가 있다.|남은 것은 모두 배에 있다. 다가갈까, 시동을 끄고 귀를 기울일까? 물 위에선 소리가 멀리 퍼진다.|Wreckwater 프로듀서 Tim입니다. 무엇을 위해 위험을 무릅쓰고 잠수할 수 있을까요? 늘 생각하는 질문입니다.|전체 글|Telegram에서 토론|공유|링크 복사됨|가입 없이 읽고 Telegram에서 토론하세요.|검색|결과 없음`.split('\n').map(x=>x.split('|')).find(x=>x[0]===lang)
+const flags={
+en:'<rect width="30" height="20" fill="#184386"/><path stroke="white" stroke-width="4" d="M0 0L30 20M0 20L30 0"/><path stroke="#cf2941" stroke-width="1.6" d="M0 0L30 20M0 20L30 0"/><path stroke="white" stroke-width="7" d="M15 0V20M0 10H30"/><path stroke="#cf2941" stroke-width="4" d="M15 0V20M0 10H30"/>',
+ru:['fff','1645aa','d32c39'],uk:['1677cd','ffda29'],es:['bf182d','ffcd32','ffcd32','bf182d'],de:['191919','dc2634','ffcd32'],pl:['fff','d92249'],fr:['16418c','fff','ec313f'],it:['029667','fff','d72940'],
+pt:'<rect width="30" height="20" fill="#159443"/><path fill="#ffda28" d="M2 10L15 2L28 10L15 18Z"/><circle fill="#22428b" cx="15" cy="10" r="5"/>',
+ja:'<rect width="30" height="20" fill="white"/><circle cx="15" cy="10" r="6" fill="#c31b39"/>',
+tr:'<rect width="30" height="20" fill="#d4212d"/><circle cx="12" cy="10" r="6" fill="white"/><circle cx="14" cy="10" r="5" fill="#d4212d"/><text x="16" y="13" fill="white" font-size="8">★</text>',
+zh:'<rect width="30" height="20" fill="#d8262e"/><text x="2" y="10" fill="#ffd629" font-size="10">★</text><path fill="#ffd629" d="M12 2h2v2h-2zM15 5h2v2h-2zM15 9h2v2h-2zM12 12h2v2h-2z"/>',
+ko:'<rect width="30" height="20" fill="white"/><circle cx="15" cy="10" r="5" fill="#e22c46"/><path fill="#1453aa" d="M10 10q2.5 4 5 0t5 0a5 5 0 0 1-10 0"/><path stroke="black" stroke-width="2" d="M5 6l3-4M22 2l3 4M5 14l3 4M22 18l3-4"/>'}
+function flag(code){
+ let f=flags[code],vert=['it','fr'].includes(code)
+ if(Array.isArray(f))f=f.map((v,i)=>'<rect fill="#'+v+'" x="'+(vert?10*i:0)+'" y="'+(vert?0:20*i/f.length)+'" width="'+(vert?10:30)+'" height="'+(vert?20:20/f.length+.1)+'"/>').join('')
+ return '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">'+f+'</svg>'
+}
+const picker=document.querySelector('#language'),list=document.querySelector('#langList')
+picker.innerHTML=flag(lang)+lang.toUpperCase()+'<svg class="chev" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 2l6 6 6-6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>'
+const current=locales[chosen]?chosen:'auto'
+for(const [code,name] of [['auto',T[42]],...languages]){
+ const b=document.createElement('button')
+ b.innerHTML=(code==='auto'?'<span>◎</span>':flag(code))+name
+ b.setAttribute('aria-pressed',code===current)
+ b.onclick=()=>{localStorage.setItem('ww.lang',code);location.reload()}
+ list.append(b)
+}
+function toggleLang(on){picker.setAttribute('aria-expanded',on);list.hidden=!on}
+picker.onclick=()=>toggleLang(list.hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('.language'))toggleLang(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!list.hidden){toggleLang(false);picker.focus()}
+ if(!e.target.closest('.language')||!['ArrowUp','ArrowDown'].includes(e.key))return
+ e.preventDefault();toggleLang(true)
+ const i=Array.from(list.children).indexOf(e.target)
+ list.children[(i+(e.key==='ArrowUp'?-1:1)+list.children.length)%list.children.length].focus()
+})
+document.querySelector('.language').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))toggleLang(false)}
+for(const el of document.querySelectorAll('[data-l]'))el.textContent=L[el.dataset.l]
+document.querySelector('#up').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+document.querySelector('#up').setAttribute('aria-label',T[19])
+
 for(const e of document.querySelectorAll('[data-i]'))e.textContent=T[e.dataset.i]
 for(const [i,e] of document.querySelectorAll('.film').entries()){
  const text=T[[41,40,36,37,38,39][i]]+(i===0?' 05':'')
