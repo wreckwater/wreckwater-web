@@ -9,7 +9,7 @@ const symbol=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
 let query='',active=-1
 data={rooms:channels,media:{},posts:[1,2,3,4,5].map((id,i)=>({id,author:0,name:'Wreckwater',room:channels[i],title:[T[41]+' 05',T[40],'','',''][i],body:[T[11],T[16],T[43],T[44],T[45]][i],clip:['feature','weather'][i],stamp:0}))}
 function card(p){
- const media=p.clip?'<button class="storyvideo" data-clip="'+p.clip+'" aria-label="'+esc(p.title)+'"><img src="'+p.clip+'.jpg" alt=""><span>▶</span></button>':''
+ const media=p.release?'<video controls playsinline preload="metadata" style="display:block;width:100%;max-height:70vh;background:#020809;margin:20px 0" src="releases/'+p.id+'.mp4"></video>':p.clip?'<button class="storyvideo" data-clip="'+p.clip+'" aria-label="'+esc(p.title)+'"><img src="'+p.clip+'.jpg" alt=""><span>▶</span></button>':''
  return '<article id="p'+p.id+'"><div class="by"><img src="sail.svg" width="32" alt=""><strong>Wreckwater</strong><span>'+roomName(p.room)+'</span></div>'+(p.title?'<h3>'+esc(p.title)+'</h3>':'')+'<p>'+esc(p.body)+'</p>'+media+'<div class="postlinks"><a target="_blank" rel="noopener" href="https://t.me/wreckwater">'+symbol(icons[2])+L[7]+'</a>'+btn('share',symbol('M5 12v8h14v-8M12 15V3M7 8l5-5 5 5')+L[8],p.id)+'</div><div class="comments" id="comments'+p.id+'"></div></article>'
 }
 function drawFeed(){
@@ -111,3 +111,19 @@ for(const src of document.querySelectorAll('#shorts .film')){
  b.onclick=()=>src.click()
  document.querySelector('.mini').append(b)
 }
+
+async function loadReleases(){
+ const r=await fetch('releases.json',{cache:'no-cache'})
+ if(!r.ok)return
+ const seen=new Set()
+ const items=(await r.json()).filter(p=>{
+  if(!Number.isSafeInteger(p.id)||p.id<1000000000000||seen.has(p.id)||typeof p.title!=='string'||typeof p.body!=='string')return false
+  seen.add(p.id);return true
+ }).map(p=>({id:p.id,name:'Wreckwater',author:0,room:p.room==='News'?'News':'Dev Diaries',title:p.title,body:p.body,stamp:p.id,release:p.video===true}))
+ if(!items.length)return
+ data.posts.unshift(...items)
+ drawFeed()
+ if(/^#thread-/.test(location.hash))route()
+}
+loadReleases().catch(()=>{})
+
